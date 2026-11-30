@@ -1,6 +1,7 @@
 ---
 hide:
   - navigation
+  - toc
 ---
 
 # Rozwiązywanie zadań egzaminacyjnych z baz danych
@@ -62,6 +63,8 @@ hide:
     6. Rozwiążę część bazodanową arkusza w 45 minut i ocenię ją według kryteriów.
     7. Przeanalizuję własne błędy i ułożę plan, co poćwiczyć przed egzaminem.
 
+**Na skróty:** [1. Arkusz](#arkusz) · [2. Język poleceń](#jezyk) · [3. Plik i zrzuty](#dokumentacja) · [4. Jedna tabela](#jedna-tabela) · [5. Relacje](#relacje) · [6. Zmiany danych](#zmiany) · [7. Konta](#konta) · [8. Arkusz A](#arkusz-a) · [9. Arkusz B](#arkusz-b) · [Błędy](#bledy) · [Quiz](#quiz) · [**Karta i trener SQL**](#stanowisko)
+
 !!! note "Gdzie pracujesz"
 
     Ćwiczenia 2, 4, 5 i 6 a–d robisz na [stanowisku na dole strony](#stanowisko):
@@ -89,7 +92,7 @@ hide:
     i `DELETE` z tego tematu składnia jest ta sama, ale kont i uprawnień
     SQLite nie ma — te ćwiczysz w phpMyAdminie.
 
-## 1. Część bazodanowa arkusza — co dostajesz i co oddajesz
+## 1. Część bazodanowa arkusza — co dostajesz i co oddajesz { #arkusz }
 
 Część praktyczna egzaminu trwa **150 minut** i ma cztery obszary: bazę
 danych, grafikę, witrynę i skrypt. Baza danych jest pierwsza — zwykle
@@ -115,7 +118,7 @@ i `ALTER TABLE`.
     `kw1.png` to nie `zapytanie1.png`. Egzaminator sprawdza to, co jest
     w poleceniu, nie to, co miałeś na myśli.
 
-## 2. Język arkusza — jak przetłumaczyć polecenie na SQL
+## 2. Język arkusza — jak przetłumaczyć polecenie na SQL { #jezyk }
 
 Polecenia w arkuszu są pisane prozą, ale każde sformułowanie ma swój
 odpowiednik w SQL-u. Ćwicząc, podkreślaj je w treści — po kilku arkuszach
@@ -206,7 +209,7 @@ gatunek 1 ──< film 1 ──< seans
 
     c) Wybierz jedynie nazwy wszystkich gatunków.
 
-## 3. Stanowisko, plik z zapytaniami i zrzuty
+## 3. Stanowisko, plik z zapytaniami i zrzuty { #dokumentacja }
 
 Na egzaminie punkty dostajesz nie za to, co zrobiłeś, tylko za to, **co
 widać w oddanych plikach**. Dlatego dokumentujesz w stałym rytmie — po
@@ -278,7 +281,7 @@ i drugie.
         przyciskiem *Wykonaj*, a dopiero gdy wynik jest dobry, kopiujesz je
         do `kwerendy.txt` i robisz zrzut.
 
-## 4. Zapytania do jednej tabeli
+## 4. Zapytania do jednej tabeli { #jedna-tabela }
 
 To pierwsze zapytanie z arkusza i najpewniejsze punkty. Typowe elementy:
 wybrane kolumny, warunek złożony z `AND` i `OR`, `LIKE`, `BETWEEN`,
@@ -332,7 +335,7 @@ grupowania.
         c) `… WHERE cena_biletu BETWEEN 20 AND 24 ORDER BY data_seansu, godzina;`
         d) `ORDER BY czas_trwania DESC LIMIT 3` · f) `WHERE ocena IS NULL`.
 
-## 5. Zapytania z relacją i grupowaniem
+## 5. Zapytania z relacją i grupowaniem { #relacje }
 
 Drugie zapytanie z arkusza zwykle łączy dwie tabele. Schemat jest zawsze
 ten sam: `FROM` pierwsza tabela, `JOIN` druga, `ON` klucz obcy = klucz
@@ -404,7 +407,7 @@ FROM film JOIN gatunek ON film.id_gatunku = gatunek.id_gatunku;
         `FROM gatunek g JOIN film f ON f.id_gatunku = g.id_gatunku JOIN seans s ON s.id_filmu = f.id_filmu`,
         potem `GROUP BY g.id_gatunku, g.nazwa` i `ORDER BY przychod DESC`.
 
-## 6. Polecenia, które zmieniają dane i strukturę
+## 6. Polecenia, które zmieniają dane i strukturę { #zmiany }
 
 Polecenie zmieniające dane nie zwraca tabeli — phpMyAdmin pokazuje tylko
 komunikat, ile wierszy się zmieniło. Żeby zrzut coś dowodził, po `UPDATE`,
@@ -480,7 +483,7 @@ chyba że arkusz każe zrobić zrzut samego komunikatu.
         e) Szkielet: `CREATE TABLE rezerwacja (id_rezerwacji INT NOT NULL AUTO_INCREMENT PRIMARY KEY, id_seansu INT NOT NULL, …, FOREIGN KEY (id_seansu) REFERENCES seans(id_seansu));`
         — w miejsce kropek imię, nazwisko, liczba miejsc i data z typami i `NOT NULL`.
 
-## 7. Konta i uprawnienia
+## 7. Konta i uprawnienia { #konta }
 
 Dwa ostatnie zapytania z arkusza to zwykle założenie konta i nadanie mu
 uprawnień. Są schematyczne — jeśli znasz składnię, robisz je w kilka minut.
@@ -540,7 +543,7 @@ SHOW GRANTS FOR 'kasjer'@'localhost';
         `REVOKE INSERT ON kino.seans FROM 'kasjer'@'localhost';` — po nim
         `SHOW GRANTS` pokazuje przy tabeli `seans` już tylko `SELECT, UPDATE`.
 
-## 8. Arkusz próbny A — Schronisko
+## 8. Arkusz próbny A — Schronisko { #arkusz-a }
 
 Pracujesz **45 minut**, tak jak na egzaminie: bez notatek, bez tej strony
 (poza treścią arkusza), bez internetu i bez trenera. Nauczyciel zapisuje na
@@ -602,7 +605,7 @@ tablicy godzinę startu. Pliki zapisujesz w folderze, który poda nauczyciel.
 
     Wynik wpisz do zadania 8 karty — razem z tym, gdzie straciłeś punkty i dlaczego.
 
-## 9. Arkusz próbny B i analiza błędów
+## 9. Arkusz próbny B i analiza błędów { #arkusz-b }
 
 Ostatnia lekcja: drugi arkusz na czas, w tych samych warunkach. Potem nie
 tylko liczysz punkty, ale szukasz **przyczyny** każdej straty — to ona
@@ -685,7 +688,7 @@ mówi, co ćwiczyć przed egzaminem.
         po nazwie sprzętu, a nie po nazwisku: nie podkreśliłem słowa
         »według nazwiska«. Ćwiczę: ćwiczenie 1 i 5 b, cel — 3 minuty na zapytanie.”
 
-## Najczęstsze błędy
+## Najczęstsze błędy { #bledy }
 
 Komunikaty pochodzą z MariaDB — tak, jak pokazuje je phpMyAdmin.
 
@@ -706,7 +709,7 @@ Komunikaty pochodzą z MariaDB — tak, jak pokazuje je phpMyAdmin.
 
 ---
 
-## Sprawdź się
+## Sprawdź się { #quiz }
 
 <div class="quiz" markdown="0">
 <script type="application/json">
