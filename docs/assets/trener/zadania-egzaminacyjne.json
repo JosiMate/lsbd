@@ -1,0 +1,263 @@
+{
+ "tytul": "Rozwiązywanie zadań egzaminacyjnych z baz danych — baza kino",
+ "osobnePola": true,
+ "projekt": "Baza: kino\n\ngatunek (id_gatunku PK, nazwa)\nfilm    (id_filmu PK, tytul, rok_produkcji, czas_trwania,\n         id_gatunku FK -> gatunek, ocena)\nseans   (id_seansu PK, id_filmu FK -> film, sala, data_seansu,\n         godzina, cena_biletu, sprzedane)\n\ngatunek 1 ──< film 1 ──< seans\n\nMusical nie ma filmów, „Pierwszy śnieg” nie ma seansu,\ndwa filmy nie mają oceny (NULL).",
+ "zadania": [
+  {
+   "nr": "2a",
+   "tytul": "Filmy z 2025 roku",
+   "karta": 2,
+   "pole": "z2_a",
+   "polecenie": "Wybierz jedynie tytuł i rok produkcji filmów z <strong>2025</strong> roku.",
+   "start": "SELECT * FROM film;",
+   "wzorzec": "SELECT tytul, rok_produkcji FROM film WHERE rok_produkcji = 2025;",
+   "podpowiedzi": [
+    "„Jedynie tytuł i rok” — w <code>SELECT</code> dokładnie te dwie kolumny.",
+    "„Z 2025 roku” to warunek: <code>WHERE rok_produkcji = 2025</code>."
+   ]
+  },
+  {
+   "nr": "2b",
+   "tytul": "Filmy od najdłuższego",
+   "karta": 2,
+   "pole": "z2_b",
+   "polecenie": "Wybierz jedynie tytuł i czas trwania wszystkich filmów, od najdłuższego.",
+   "wzorzec": "SELECT tytul, czas_trwania FROM film ORDER BY czas_trwania DESC;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "„Od najdłuższego” to sortowanie malejące.",
+    "<code>ORDER BY czas_trwania DESC</code>"
+   ]
+  },
+  {
+   "nr": "2c",
+   "tytul": "Nazwy gatunków",
+   "karta": 2,
+   "pole": "z2_c",
+   "polecenie": "Wybierz jedynie nazwy wszystkich gatunków.",
+   "wzorzec": "SELECT nazwa FROM gatunek;",
+   "podpowiedzi": [
+    "Nazwy gatunków są w tabeli <code>gatunek</code> — kliknij <strong>Struktura bazy</strong>."
+   ]
+  },
+  {
+   "nr": "4a",
+   "tytul": "Ocena co najmniej 7,5",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "a) ",
+   "polecenie": "Wybierz jedynie tytuł i ocenę filmów z oceną <strong>co najmniej 7,5</strong>, od najlepiej ocenianego.",
+   "wzorzec": "SELECT tytul, ocena FROM film WHERE ocena >= 7.5 ORDER BY ocena DESC;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "Podkreśl w poleceniu słowa-sygnały z tabeli w sekcji 2: „co najmniej”, „zaczynają się”, „od … do”, „trzech najdłuższych”, „nie mają”.",
+    "„Co najmniej 7,5” to <code>&gt;= 7.5</code> — z kropką, nie przecinkiem.",
+    "<code>… WHERE ocena &gt;= 7.5 ORDER BY ocena DESC;</code>"
+   ]
+  },
+  {
+   "nr": "4b",
+   "tytul": "Tytuły na D albo R",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "b) ",
+   "polecenie": "Wybierz jedynie tytuły filmów, które zaczynają się na literę <strong>D</strong> albo <strong>R</strong>.",
+   "wzorzec": "SELECT tytul FROM film WHERE tytul LIKE 'D%' OR tytul LIKE 'R%';",
+   "podpowiedzi": [
+    "„Zaczyna się na D” to <code>LIKE 'D%'</code>.",
+    "Dwa warunki łączysz przez <code>OR</code> — i w każdym powtarzasz kolumnę: <code>tytul LIKE … OR tytul LIKE …</code>."
+   ]
+  },
+  {
+   "nr": "4c",
+   "tytul": "Bilety od 20 do 24 zł",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "c) ",
+   "polecenie": "Wybierz jedynie datę, godzinę i salę seansów z biletem w cenie <strong>od 20 do 24 zł</strong>, posortowane według daty, a w obrębie dnia — według godziny.",
+   "wzorzec": "SELECT data_seansu, godzina, sala FROM seans WHERE cena_biletu BETWEEN 20 AND 24 ORDER BY data_seansu, godzina;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "„Od … do” to <code>BETWEEN … AND …</code> — oba końce się liczą.",
+    "Sortowanie po dwóch kolumnach: <code>ORDER BY data_seansu, godzina</code>."
+   ]
+  },
+  {
+   "nr": "4d",
+   "tytul": "Trzy najdłuższe filmy",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "d) ",
+   "polecenie": "Wybierz jedynie tytuł i czas trwania <strong>trzech najdłuższych</strong> filmów.",
+   "wzorzec": "SELECT tytul, czas_trwania FROM film ORDER BY czas_trwania DESC LIMIT 3;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "Najpierw posortuj od najdłuższego, potem utnij wynik.",
+    "<code>ORDER BY czas_trwania DESC LIMIT 3</code>"
+   ]
+  },
+  {
+   "nr": "4e",
+   "tytul": "Bilety i średnia cena",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "e) ",
+   "polecenie": "Policz, ile biletów sprzedano na wszystkie seanse razem, i jaka jest średnia cena biletu. Kolumny nazwij <code>bilety</code> i <code>srednia_cena</code>.",
+   "wzorzec": "SELECT SUM(sprzedane) AS bilety, AVG(cena_biletu) AS srednia_cena FROM seans;",
+   "podpowiedzi": [
+    "„Razem” to <code>SUM</code>, „średnia” to <code>AVG</code>. Bez <code>GROUP BY</code> — jeden wiersz dla całej tabeli.",
+    "Nazwę kolumny nadajesz aliasem: <code>SUM(sprzedane) AS bilety</code>."
+   ]
+  },
+  {
+   "nr": "4f",
+   "tytul": "Filmy bez oceny",
+   "karta": 4,
+   "pole": "z4_kod",
+   "etykieta": "f) ",
+   "polecenie": "Wybierz jedynie tytuły filmów, które <strong>nie mają jeszcze oceny</strong>.",
+   "wzorzec": "SELECT tytul FROM film WHERE ocena IS NULL;",
+   "podpowiedzi": [
+    "Brak wartości to <code>NULL</code>, a z <code>NULL</code> nie porównuje się znakiem <code>=</code>.",
+    "<code>WHERE ocena IS NULL</code>"
+   ]
+  },
+  {
+   "nr": "5a",
+   "tytul": "Film i jego gatunek",
+   "karta": 5,
+   "pole": "z5_kod",
+   "etykieta": "a) ",
+   "polecenie": "Wybierz tytuł filmu oraz nazwę jego gatunku, wykorzystując relację.",
+   "wzorzec": "SELECT film.tytul, gatunek.nazwa FROM film JOIN gatunek ON film.id_gatunku = gatunek.id_gatunku;",
+   "podpowiedzi": [
+    "Dwie tabele: <code>film</code> i <code>gatunek</code>. Łączy je kolumna <code>id_gatunku</code>.",
+    "<code>FROM film JOIN gatunek ON film.id_gatunku = gatunek.id_gatunku</code>"
+   ]
+  },
+  {
+   "nr": "5b",
+   "tytul": "Seanse w sali 2",
+   "karta": 5,
+   "pole": "z5_kod",
+   "etykieta": "b) ",
+   "polecenie": "Wybierz tytuł filmu, datę i godzinę seansów w <strong>sali 2</strong>, posortowane według daty i godziny. Użyj aliasów <code>s</code> i <code>f</code>.",
+   "wzorzec": "SELECT f.tytul, s.data_seansu, s.godzina FROM seans s JOIN film f ON s.id_filmu = f.id_filmu WHERE s.sala = 2 ORDER BY s.data_seansu, s.godzina;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "Alias nadajesz po nazwie tabeli: <code>FROM seans s JOIN film f ON …</code>.",
+    "Warunek <code>WHERE s.sala = 2</code> stoi po <code>ON</code>, a <code>ORDER BY</code> na końcu."
+   ]
+  },
+  {
+   "nr": "5c",
+   "tytul": "Filmy bez seansu",
+   "karta": 5,
+   "pole": "z5_kod",
+   "etykieta": "c) ",
+   "polecenie": "Wybierz tytuły filmów, które <strong>nie mają żadnego seansu</strong>.",
+   "wzorzec": "SELECT f.tytul FROM film f LEFT JOIN seans s ON f.id_filmu = s.id_filmu WHERE s.id_seansu IS NULL;",
+   "podpowiedzi": [
+    "„Nie mają żadnego” — film ma zostać w wyniku bez pary. To <code>LEFT JOIN</code>, z filmem po lewej.",
+    "Film bez seansu ma <code>NULL</code> w kolumnach seansu: <code>WHERE s.id_seansu IS NULL</code>."
+   ]
+  },
+  {
+   "nr": "5d",
+   "tytul": "Liczba filmów w gatunku",
+   "karta": 5,
+   "pole": "z5_kod",
+   "etykieta": "d) ",
+   "polecenie": "Dla każdego gatunku wyświetl jego nazwę i liczbę filmów — <strong>także gatunki bez filmów</strong>. Kolumnę z liczbą nazwij <code>liczba_filmow</code>.",
+   "wzorzec": "SELECT g.nazwa, COUNT(f.id_filmu) AS liczba_filmow FROM gatunek g LEFT JOIN film f ON g.id_gatunku = f.id_gatunku GROUP BY g.id_gatunku, g.nazwa;",
+   "podpowiedzi": [
+    "„Także gatunki bez filmów” — <code>LEFT JOIN</code>, gatunek po lewej.",
+    "„Dla każdego gatunku” — <code>GROUP BY</code>. Licz kolumnę z tabeli <code>film</code>, nie <code>*</code> — Musical ma mieć 0."
+   ]
+  },
+  {
+   "nr": "5e",
+   "tytul": "Ponad 100 biletów",
+   "karta": 5,
+   "pole": "z5_kod",
+   "etykieta": "e) ",
+   "polecenie": "Wyświetl tytuł i łączną liczbę sprzedanych biletów (<code>bilety</code>) tylko dla filmów, na które sprzedano <strong>więcej niż 100</strong> biletów, od największej liczby.",
+   "wzorzec": "SELECT f.tytul, SUM(s.sprzedane) AS bilety FROM film f JOIN seans s ON f.id_filmu = s.id_filmu GROUP BY f.id_filmu, f.tytul HAVING SUM(s.sprzedane) > 100 ORDER BY bilety DESC;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "Łączna liczba to <code>SUM</code> w grupach filmów.",
+    "Warunek na sumę stoi w <code>HAVING</code>, nie w <code>WHERE</code>: <code>HAVING SUM(s.sprzedane) &gt; 100</code>."
+   ]
+  },
+  {
+   "nr": "5f",
+   "tytul": "Przychód gatunków (ocena 5)",
+   "karta": 5,
+   "pole": "z5_f",
+   "polecenie": "Dla każdego gatunku, który miał seanse, policz przychód ze sprzedaży biletów (<code>przychod</code> = suma <code>sprzedane × cena_biletu</code>), od największego. Potrzebne są trzy tabele.",
+   "wzorzec": "SELECT g.nazwa, SUM(s.sprzedane * s.cena_biletu) AS przychod FROM gatunek g JOIN film f ON f.id_gatunku = g.id_gatunku JOIN seans s ON s.id_filmu = f.id_filmu GROUP BY g.id_gatunku, g.nazwa ORDER BY przychod DESC;",
+   "kolejnosc": true,
+   "podpowiedzi": [
+    "<code>gatunek</code> i <code>seans</code> nie mają wspólnej kolumny — łączy je <code>film</code>.",
+    "Funkcja agregująca może liczyć wyrażenie: <code>SUM(s.sprzedane * s.cena_biletu)</code>.",
+    "<code>FROM gatunek g JOIN film f ON f.id_gatunku = g.id_gatunku JOIN seans s ON s.id_filmu = f.id_filmu GROUP BY g.id_gatunku, g.nazwa ORDER BY przychod DESC</code>"
+   ]
+  },
+  {
+   "nr": "6a",
+   "tytul": "Tańsze seanse przed 13:00",
+   "karta": 6,
+   "pole": "z6_kod",
+   "etykieta": "a) ",
+   "polecenie": "Obniż cenę biletu o 4 zł dla seansów, które zaczynają się przed <code>'13:00'</code>. Pokaż numer, godzinę i nową cenę tych seansów.",
+   "start": "UPDATE seans SET … WHERE …;\nSELECT id_seansu, godzina, cena_biletu FROM seans WHERE godzina < '13:00';",
+   "wzorzec": "UPDATE seans SET cena_biletu = cena_biletu - 4 WHERE godzina < '13:00'; SELECT id_seansu, godzina, cena_biletu FROM seans WHERE godzina < '13:00';",
+   "podpowiedzi": [
+    "Polecenie zmieniające nie zwraca tabeli, dlatego w polu zostaw pod nim <code>SELECT</code> — sprawdzenie porówna jego wynik. Sprawdzenie zawsze startuje od świeżej bazy, więc możesz klikać je wiele razy.",
+    "Nowa cena to stara minus 4: <code>SET cena_biletu = cena_biletu - 4</code>, warunek <code>WHERE godzina &lt; '13:00'</code>."
+   ]
+  },
+  {
+   "nr": "6b",
+   "tytul": "Nowy film",
+   "karta": 6,
+   "pole": "z6_kod",
+   "etykieta": "b) ",
+   "polecenie": "Dodaj film „Zimowy bal” z 2026 roku, 96 minut, gatunek 6 (Musical), bez oceny. Numer filmu nada baza. Pokaż tytuł, gatunek i ocenę filmów z 2026 roku.",
+   "start": "INSERT INTO film (…) VALUES (…);\nSELECT tytul, id_gatunku, ocena FROM film WHERE rok_produkcji = 2026;",
+   "wzorzec": "INSERT INTO film (tytul, rok_produkcji, czas_trwania, id_gatunku) VALUES ('Zimowy bal', 2026, 96, 6); SELECT tytul, id_gatunku, ocena FROM film WHERE rok_produkcji = 2026;",
+   "podpowiedzi": [
+    "Wymień kolumny, którym dajesz wartości — numeru i oceny nie podajesz.",
+    "<code>INSERT INTO film (tytul, rok_produkcji, czas_trwania, id_gatunku) VALUES ('Zimowy bal', 2026, 96, 6);</code>"
+   ]
+  },
+  {
+   "nr": "6c",
+   "tytul": "Usuń słabe seanse",
+   "karta": 6,
+   "pole": "z6_kod",
+   "etykieta": "c) ",
+   "polecenie": "Usuń seanse, na które sprzedano <strong>mniej niż 15</strong> biletów. Pokaż, ile seansów zostało (kolumna <code>seanse</code>).",
+   "start": "DELETE FROM seans WHERE …;\nSELECT COUNT(*) AS seanse FROM seans;",
+   "wzorzec": "DELETE FROM seans WHERE sprzedane < 15; SELECT COUNT(*) AS seanse FROM seans;",
+   "podpowiedzi": [
+    "<code>DELETE</code> zawsze z <code>WHERE</code> — bez niego znikną wszystkie seanse.",
+    "<code>WHERE sprzedane &lt; 15</code>"
+   ]
+  },
+  {
+   "nr": "6d",
+   "tytul": "Nowa kolumna kraj",
+   "karta": 6,
+   "pole": "z6_kod",
+   "etykieta": "d) ",
+   "polecenie": "Dodaj do tabeli <code>film</code> kolumnę <code>kraj</code> — tekst do 30 znaków. Pokaż tytuł i kraj filmu nr 1.",
+   "start": "ALTER TABLE film ADD …;\nSELECT tytul, kraj FROM film WHERE id_filmu = 1;",
+   "wzorzec": "ALTER TABLE film ADD COLUMN kraj VARCHAR(30); SELECT tytul, kraj FROM film WHERE id_filmu = 1;",
+   "podpowiedzi": [
+    "Strukturę tabeli zmienia <code>ALTER TABLE</code>.",
+    "<code>ALTER TABLE film ADD kraj VARCHAR(30);</code>"
+   ]
+  }
+ ]
+}

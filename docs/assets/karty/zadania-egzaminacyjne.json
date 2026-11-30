@@ -72,7 +72,7 @@
       "nr": 2,
       "tytul": "Pierwsze trzy zapytania",
       "poziom": "wymagania konieczne · ocena 2",
-      "polecenie": "Ćwiczenie 2 w trenerze. Wpisz zapytania, przy których trener pokazał „Wynik zgadza się z oczekiwanym”.",
+      "polecenie": "Ćwiczenie 2 w trenerze. Wpisz zapytania, przy których trener pokazał „Wynik zgadza się z oczekiwanym”. Zaliczone zapytanie wpiszesz tu przyciskiem <strong>Do karty ↓</strong> w trenerze obok.",
       "pola": [
         {
           "typ": "tekst",
@@ -137,7 +137,7 @@
       "nr": 4,
       "tytul": "Zapytania do jednej tabeli",
       "poziom": "wymagania podstawowe · ocena 3",
-      "polecenie": "Sekcja 4 i ćwiczenie 4 w trenerze. Przewidywanie wpisz przed wykonaniem zapytania.",
+      "polecenie": "Sekcja 4 i ćwiczenie 4 w trenerze. Przewidywanie wpisz przed wykonaniem zapytania. Zaliczone zapytanie wpiszesz tu przyciskiem <strong>Do karty ↓</strong> w trenerze obok.",
       "pola": [
         {
           "typ": "tabela",
@@ -173,7 +173,7 @@
       "nr": 5,
       "tytul": "Relacje i grupowanie",
       "poziom": "wymagania podstawowe i rozszerzające · oceny 3–4",
-      "polecenie": "Sekcja 5 i ćwiczenie 5 w trenerze. Zapytanie f jest na ocenę 5.",
+      "polecenie": "Sekcja 5 i ćwiczenie 5 w trenerze. Zapytanie f jest na ocenę 5. Zaliczone zapytanie wpiszesz tu przyciskiem <strong>Do karty ↓</strong> w trenerze obok.",
       "pola": [
         {
           "typ": "tabela",
@@ -213,13 +213,13 @@
       "nr": 6,
       "tytul": "Zmiana danych i struktury",
       "poziom": "wymagania rozszerzające · ocena 4",
-      "polecenie": "Sekcja 6 i ćwiczenie 6: a–d w trenerze, e w phpMyAdminie na bazie <code>kino</code>.",
+      "polecenie": "Sekcja 6 i ćwiczenie 6: a–d w trenerze, e w phpMyAdminie na bazie <code>kino</code>. Polecenia a–d wpiszesz przyciskiem <strong>Do karty ↓</strong> w trenerze obok.",
       "pola": [
         {
           "typ": "tekst",
           "id": "z6_kod",
           "wiersze": 10,
-          "pytanie": "Polecenia a–d (bez SELECT-ów sprawdzających)"
+          "pytanie": "Polecenia a–d (razem z SELECT-ami sprawdzającymi albo bez nich)"
         },
         {
           "typ": "tekst",

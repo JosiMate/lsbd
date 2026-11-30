@@ -305,6 +305,9 @@
     ".sql-trener__zadania select{font:inherit;font-size:.7rem;padding:.25rem .3rem;max-width:16rem;",
     "  background:var(--md-default-bg-color);color:var(--md-default-fg-color);",
     "  border:1px solid var(--md-default-fg-color--lighter);border-radius:.2rem}",
+    ".sql-trener__polecenie{margin:.4em 0;padding:.5em .7em;border-left:3px solid var(--md-primary-fg-color);",
+    "  background:var(--md-default-fg-color--lightest);font-size:.74rem;line-height:1.5}",
+    ".sql-trener__wpisane{outline:3px solid #2e7d32 !important;outline-offset:1px;transition:outline-color .3s}",
     ".sql-trener__podp{margin:.4em 0;padding:.45em .6em;border-left:3px solid var(--md-accent-fg-color);",
     "  background:var(--md-default-fg-color--lightest)}",
   ].join("");
@@ -1421,7 +1424,8 @@
         '<label>Zadanie <select aria-label="Wybór zadania"></select></label>' +
         '<button type="button" data-akcja="sprawdz" class="glowny">Sprawdź zadanie</button>' +
         '<button type="button" data-akcja="podpowiedz">Podpowiedź</button>' +
-        '<button type="button" data-akcja="wstaw" hidden>Wstaw kod z zadania</button></div>' : "") +
+        '<button type="button" data-akcja="wstaw" hidden>Wstaw kod z zadania</button>' +
+        '<button type="button" data-akcja="karta" hidden title="Wpisz treść pola do karty pracy">Do karty ↓</button></div>' : "") +
       '<textarea spellcheck="false" aria-label="Miejsce na polecenia SQL"></textarea>' +
       '<div class="sql-trener__przyciski">' +
       '<button type="button" class="glowny" data-akcja="wykonaj">Wykonaj (Ctrl+Enter)</button>' +
@@ -1447,6 +1451,12 @@
     var stan = { fk: true };
     var zestaw = null;          // zadania z pliku JSON
     var podpowiedzi = {};       // ile podpowiedzi odkryto w każdym zadaniu
+    // Zestawy z „osobnePola”: każde zadanie ma własny szkic w polu (przełączasz
+    // zadania bez kasowania pracy), a zaliczone zadania dostają ✔ na liście.
+    // Jedno i drugie zostaje w tej przeglądarce (localStorage).
+    var kluczZadan = host.dataset.zadania ? "sql-trener-zadania:" + host.dataset.zadania : null;
+    var postep = { szkice: {}, ok: {} };
+    var obecne = null;          // numer zadania, którego szkic jest teraz w polu
 
     function ustawFk() { if (mariadb) db.run("PRAGMA foreign_keys=" + (stan.fk ? "ON" : "OFF")); }
 
@@ -1571,6 +1581,20 @@
       for (var i = 0; i < zestaw.zadania.length; i++) if (String(zestaw.zadania[i].nr) === String(nr)) return zestaw.zadania[i];
       return null;
     }
+    function osobne() { return !!(zestaw && zestaw.osobnePola); }
+    function zapiszPostep() { if (kluczZadan && osobne()) pamiecPisz(kluczZadan, JSON.stringify(postep)); }
+    function etykieta(z) { return (postep.ok[z.nr] ? "✔ " : "") + z.nr + ". " + z.tytul; }
+    function odswiezListe() {
+      Array.prototype.forEach.call(wybor.options, function (o) { var z = zadanie(o.value); if (z) o.textContent = etykieta(z); });
+    }
+    function przelacz(nr) {
+      if (!osobne()) return;
+      if (obecne !== null) postep.szkice[obecne] = pole.value;
+      obecne = String(nr);
+      var z = zadanie(nr);
+      pole.value = postep.szkice[obecne] != null ? postep.szkice[obecne] : (z && z.start) || "";
+      zapiszPostep();
+    }
     function odswiezPanel() {
       var z = zadanie(wybor.value);
       var ile = z && z.podpowiedzi ? z.podpowiedzi.length : 0, odkryte = podpowiedzi[wybor.value] || 0;
@@ -1578,19 +1602,33 @@
       bp.hidden = !ile;
       bp.textContent = odkryte >= ile ? "Podpowiedzi (" + ile + "/" + ile + ")" : "Podpowiedź " + (odkryte + 1) + "/" + ile;
       host.querySelector('[data-akcja="wstaw"]').hidden = !(z && z.start);
-      host.querySelector('[data-akcja="sprawdz"]').hidden = !(z && z.sprawdzenia && z.sprawdzenia.length);
+      host.querySelector('[data-akcja="sprawdz"]').hidden = !(z && ((z.sprawdzenia && z.sprawdzenia.length) || z.wzorzec));
+      host.querySelector('[data-akcja="karta"]').hidden = !(z && z.pole);
     }
     function wybierz(nr) {
       if (!zadanie(nr) || wybor.value === String(nr)) return;
+      przelacz(nr);
       wybor.value = String(nr);
       odswiezPanel();
       pokazZadanie();
+    }
+    // Kliknięcie w zadanie karty: zadanie trenera o tym samym numerze albo
+    // pierwsze z polem „karta” równym temu numerowi (np. 4a dla zadania 4 karty).
+    // Jeśli wybrane jest już zadanie z tej grupy, zostaje — nie skaczemy z 4c na 4a.
+    function zKarty(nr) {
+      if (zadanie(nr)) { wybierz(nr); return; }
+      var obec = zadanie(wybor.value);
+      if (obec && String(obec.karta) === String(nr)) return;
+      for (var i = 0; i < zestaw.zadania.length; i++) {
+        if (String(zestaw.zadania[i].karta) === String(nr)) { wybierz(zestaw.zadania[i].nr); return; }
+      }
     }
     function pokazZadanie() {
       var z = zadanie(wybor.value);
       if (z) {
         pisz('<p class="sql-trener__info">Zadanie ' + esc(z.nr) + ": <strong>" + esc(z.tytul) + "</strong>" +
-          (z.sprawdzenia && z.sprawdzenia.length ? " · gdy skończysz, kliknij <strong>Sprawdź zadanie</strong>." : "") + "</p>" +
+          ((z.sprawdzenia && z.sprawdzenia.length) || z.wzorzec ? " · gdy skończysz, kliknij <strong>Sprawdź zadanie</strong>." : "") + "</p>" +
+          (z.polecenie ? '<p class="sql-trener__polecenie">' + z.polecenie + "</p>" : "") +
           (z.uwaga ? '<div class="sql-trener__rada">' + z.uwaga + "</div>" : ""));
       }
     }
@@ -1606,9 +1644,106 @@
       }).join("") + (n < z.podpowiedzi.length ? '<p class="sql-trener__info">Następna podpowiedź jest bardziej szczegółowa. ' +
         "Najpierw spróbuj z tą.</p>" : ""));
     }
+    // Wynik ostatniego polecenia z tekstu — w składni trenera (MariaDB albo SQLite).
+    function ostatniWynik(d, tekst) {
+      if (mariadb) {
+        var r = MDB.wykonaj(d, tekst, { fk: true });
+        if (r.blad) throw r.blad;
+        return r.wynik && !r.wynik.pre ? r.wynik.wynik : null;
+      }
+      var w = d.exec(tekst);
+      return w.length ? w[w.length - 1] : null;
+    }
+    function zgodne(a, b, kolejnosc) {
+      if (!kolejnosc) return taSama(a, b);
+      if (a.columns.length !== b.columns.length || a.values.length !== b.values.length) return false;
+      return a.values.every(function (w, i) {
+        return w.every(function (k, j) { return String(k) === String(b.values[i][j]); });
+      });
+    }
+    // Zadanie z „wzorcem”: treść pola i wzorzec wykonujemy na dwóch świeżych
+    // kopiach bazy i porównujemy wynik ostatniego polecenia. Dzięki temu UPDATE
+    // wykonany w polu dwa razy ani wcześniejsze próby nie psują sprawdzenia.
+    function sprawdzWzorzec(z) {
+      var tekst = pole.value.trim();
+      var naglowek = "<h4>Zadanie " + esc(z.nr) + " — sprawdzenie na świeżej bazie</h4>";
+      if (!tekst) { pisz(naglowek + '<p class="sql-trener__info">Wpisz zapytanie w pole i kliknij <strong>Sprawdź zadanie</strong>.</p>'); return; }
+      var nowa = function () { var d = new silnikSQL.Database(); if (schemat) d.run(schemat); return d; };
+      var dW = nowa(), dU = nowa(), oczek = null, mam = null, blad = null;
+      try { oczek = ostatniWynik(dW, z.wzorzec); } catch (e) { oczek = null; }
+      try { mam = ostatniWynik(dU, tekst); } catch (e) { blad = e; }
+      dW.close(); dU.close();
+      if (blad) {
+        pisz(naglowek + '<p class="sql-trener__blad">✘ ' + esc(blad.kod ? blad.kod + " – " + blad.tekst : "Błąd: " + (blad.message || blad)) + "</p>" +
+          (blad.rada ? '<div class="sql-trener__rada">' + blad.rada + "</div>" : ""));
+        return;
+      }
+      if (!mam) {
+        pisz(naglowek + '<p class="sql-trener__info">Polecenie się wykonało, ale nie zwróciło tabeli. ' +
+          (/^\s*(UPDATE|INSERT|DELETE|ALTER)/i.test(tekst) ? "Dopisz pod nim <code>SELECT</code>, który pokazuje wynik — tak jak w poleceniu zadania." : "Sprawdź, czy ostatnie polecenie to <code>SELECT</code>.") + "</p>");
+        return;
+      }
+      var ok = !!oczek && zgodne(mam, oczek, z.kolejnosc);
+      var uwagi = [];
+      if (!ok && oczek) {
+        if (mam.columns.length !== oczek.columns.length) uwagi.push("Kolumn masz " + mam.columns.length + ", a ma być " + oczek.columns.length + " — sprawdź listę w <code>SELECT</code>.");
+        if (mam.values.length !== oczek.values.length) uwagi.push("Wierszy masz " + mam.values.length + ", a ma być " + oczek.values.length + " — sprawdź warunek i rodzaj złączenia.");
+        if (!uwagi.length && z.kolejnosc && taSama(mam, oczek)) uwagi.push("Wiersze są dobre, ale w złej kolejności — sprawdź <code>ORDER BY</code>.");
+        if (!uwagi.length) uwagi.push("Liczba kolumn i wierszy się zgadza, ale wartości nie — sprawdź warunek, kolumny i obliczenia.");
+      }
+      if (ok && !postep.ok[z.nr]) { postep.ok[z.nr] = true; zapiszPostep(); odswiezListe(); }
+      pisz(naglowek + tabela(mam) + '<p class="sql-trener__info">' + odmien(mam.values.length) + "</p>" +
+        (ok ? '<p class="sql-trener__ok">✔ Wynik zgadza się z oczekiwanym.' + (z.pole ? " Kliknij <strong>Do karty ↓</strong>, żeby wpisać zapytanie do karty." : "") + "</p>"
+            : '<p class="sql-trener__blad">✘ Wynik różni się od oczekiwanego.</p><ul class="sql-trener__log">' +
+              uwagi.map(function (u) { return '<li class="sql-trener__info">' + u + "</li>"; }).join("") + "</ul>"));
+    }
+
+    // Do karty: treść pola trafia do pola karty pracy wskazanego w zadaniu.
+    // Przy „etykiecie” (np. „a) ”) podmieniamy tylko ten fragment pola karty —
+    // pozostałe podpunkty zostają.
+    function wstawFragment(stary, et, tekst) {
+      var bloki = [], cur = null;
+      (stary ? stary.replace(/\s+$/, "").split("\n") : []).forEach(function (l) {
+        var m = /^([a-z]\)) /.exec(l);
+        if (m) { cur = { et: m[1] + " ", linie: [l] }; bloki.push(cur); }
+        else if (cur) cur.linie.push(l);
+        else { cur = { et: "", linie: [l] }; bloki.push(cur); }
+      });
+      var nowy = { et: et, linie: (et + tekst).split("\n") };
+      var i = -1;
+      bloki.forEach(function (b, j) { if (b.et === et) i = j; });
+      if (i >= 0) bloki[i] = nowy;
+      else {
+        var gdzie = bloki.length;
+        for (var j = 0; j < bloki.length; j++) if (bloki[j].et && bloki[j].et > et) { gdzie = j; break; }
+        bloki.splice(gdzie, 0, nowy);
+      }
+      return bloki.map(function (b) { return b.linie.join("\n"); }).join("\n");
+    }
+    function doKarty(przycisk) {
+      var z = zadanie(wybor.value);
+      if (!z || !z.pole) return;
+      var cel = document.querySelector('.karta-pracy [data-pole="' + z.pole + '"]');
+      var tekst = pole.value.trim();
+      if (!cel) { pisz('<p class="sql-trener__info">Na tej stronie nie ma karty pracy z tym polem.</p>'); return; }
+      if (!tekst) { pisz('<p class="sql-trener__info">Pole trenera jest puste — nie ma czego wpisać do karty.</p>'); return; }
+      var wstaw = function () {
+        cel.value = z.etykieta ? wstawFragment(cel.value, z.etykieta, tekst) : tekst;
+        cel.dispatchEvent(new Event("input", { bubbles: true }));
+        cel.classList.add("sql-trener__wpisane");
+        setTimeout(function () { cel.classList.remove("sql-trener__wpisane"); }, 1500);
+        pisz('<p class="sql-trener__ok">✔ Wpisane do karty — zadanie ' + esc(z.karta || z.nr) +
+          (z.etykieta ? ", podpunkt " + esc(z.etykieta.trim()) : "") + ". Karta zapisuje się sama.</p>");
+      };
+      var juz = z.etykieta ? new RegExp("^" + z.etykieta.replace(/[)]/g, "\\)"), "m").test(cel.value) : !!cel.value.trim();
+      if (juz && !postep.ok[z.nr]) potwierdz(przycisk, "Nadpisać to, co jest w karcie? Kliknij jeszcze raz", wstaw);
+      else wstaw();
+    }
+
     function sprawdzZadanie() {
       var z = zadanie(wybor.value);
       if (!z) return;
+      if (z.wzorzec) { sprawdzWzorzec(z); return; }
       var cel = db, wstep = "";
       if (z.skrypt) {
         // Zadanie o skrypcie: uruchamiamy treść pola dwa razy na czystej, pustej
@@ -1656,14 +1791,19 @@
     if (host.dataset.zadania && KATALOG_ZADAN) {
       zaladujZadania(host.dataset.zadania).then(function (dane) {
         zestaw = dane;
+        if (osobne() && kluczZadan) {
+          try { var zp = JSON.parse(pamiecCzytaj(kluczZadan) || "null"); if (zp) postep = { szkice: zp.szkice || {}, ok: zp.ok || {} }; } catch (e) { /* zostaje pusty */ }
+          pole.addEventListener("input", function () { if (obecne !== null) { postep.szkice[obecne] = pole.value; zapiszPostep(); } });
+        }
         wybor.innerHTML = dane.zadania.map(function (z) {
-          return '<option value="' + esc(z.nr) + '">' + esc(z.nr) + ". " + esc(z.tytul) + "</option>";
+          return '<option value="' + esc(z.nr) + '">' + esc(etykieta(z)) + "</option>";
         }).join("");
         zadaniaEl.hidden = false;
         if (dane.projekt) host.querySelector('[data-akcja="projekt"]').hidden = false;
+        przelacz(wybor.value);
         odswiezPanel();
-        wybor.addEventListener("change", function () { odswiezPanel(); pokazZadanie(); });
-        zKarta.push({ host: host, wybierz: function (nr) { wybierz(nr); } });
+        wybor.addEventListener("change", function () { przelacz(wybor.value); odswiezPanel(); pokazZadanie(); });
+        zKarta.push({ host: host, wybierz: function (nr) { zKarty(nr); } });
       }).catch(function () {
         zadaniaEl.hidden = false;
         zadaniaEl.textContent = "Nie udało się wczytać listy zadań — trener działa, ale bez sprawdzania.";
@@ -1688,6 +1828,7 @@
           if (a === "projekt" && zestaw) pisz("<h4>Projekt bazy</h4><pre>" + esc(zestaw.projekt) + "</pre>");
           if (a === "sprawdz") sprawdzZadanie();
           if (a === "podpowiedz") pokazPodpowiedzi(true);
+          if (a === "karta") doKarty(b);
           if (a === "wstaw") {
             var z = zadanie(wybor.value);
             var wstaw = function () {

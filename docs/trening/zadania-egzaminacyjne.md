@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # Rozwiązywanie zadań egzaminacyjnych z baz danych
 
 **Lokalne systemy baz danych · technik informatyk · INF.03.4 · trening egzaminacyjny**
@@ -59,8 +64,20 @@
 
 !!! note "Gdzie pracujesz"
 
-    Ćwiczenia 2, 4, 5 i 6 a–d robisz w **trenerze SQL** pod poleceniem —
-    przycisk **Wykonaj** pokaże wynik i powie, czy zgadza się z oczekiwanym.
+    Ćwiczenia 2, 4, 5 i 6 a–d robisz na [stanowisku na dole strony](#stanowisko):
+    **po lewej karta pracy, po prawej trener SQL**, który zostaje na ekranie,
+    gdy przewijasz kartę.
+
+    - Wybierz zadanie z listy w trenerze (albo kliknij w zadanie karty —
+      trener sam się przełączy). Pod listą zobaczysz polecenie.
+    - **Wykonaj** pokazuje wynik, **Sprawdź zadanie** porównuje go
+      z oczekiwanym — na świeżej bazie, więc możesz próbować do skutku.
+      Zaliczone zadanie dostaje ✔ na liście.
+    - **Do karty ↓** wpisuje treść pola do właściwego miejsca w karcie — bez
+      kopiowania i przewijania.
+    - Każde zadanie ma własne pole: przełączasz się między nimi i nic nie
+      ginie. Szkice zostają w tej przeglądarce.
+
     Ćwiczenia 3, 6 e i 7 oraz oba arkusze robisz tak jak na egzaminie:
     w **phpMyAdminie** na bazach z plików:
 
@@ -181,17 +198,13 @@ gatunek 1 ──< film 1 ──< seans
 
 !!! question "Ćwiczenie 2. Pierwsze trzy zapytania · wymagania konieczne"
 
-    a) Wybierz jedynie tytuł i rok produkcji filmów z **2025** roku.
+    Rozwiązujesz w [trenerze przy karcie](#stanowisko) — zadania **2a–2c**.
 
-    <div class="sql-trener" data-baza="kino" data-start="SELECT * FROM film;" data-wzorzec="SELECT tytul, rok_produkcji FROM film WHERE rok_produkcji = 2025;"></div>
+    a) Wybierz jedynie tytuł i rok produkcji filmów z **2025** roku.
 
     b) Wybierz jedynie tytuł i czas trwania wszystkich filmów, od najdłuższego.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT tytul, czas_trwania FROM film ORDER BY czas_trwania DESC;"></div>
-
     c) Wybierz jedynie nazwy wszystkich gatunków.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT nazwa FROM gatunek;"></div>
 
 ## 3. Stanowisko, plik z zapytaniami i zrzuty
 
@@ -285,32 +298,22 @@ grupowania.
 
 !!! question "Ćwiczenie 4. Jedna tabela · wymagania podstawowe"
 
+    Rozwiązujesz w [trenerze przy karcie](#stanowisko) — zadania **4a–4f**.
+
     a) Wybierz jedynie tytuł i ocenę filmów z oceną **co najmniej 7,5**,
     od najlepiej ocenianego.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT tytul, ocena FROM film WHERE ocena &gt;= 7.5 ORDER BY ocena DESC;"></div>
-
     b) Wybierz jedynie tytuły filmów, które zaczynają się na literę **D** albo **R**.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT tytul FROM film WHERE tytul LIKE 'D%' OR tytul LIKE 'R%';"></div>
 
     c) Wybierz jedynie datę, godzinę i salę seansów z biletem w cenie
     **od 20 do 24 zł**, posortowane według daty, a w obrębie dnia — według godziny.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT data_seansu, godzina, sala FROM seans WHERE cena_biletu BETWEEN 20 AND 24 ORDER BY data_seansu, godzina;"></div>
-
     d) Wybierz jedynie tytuł i czas trwania **trzech najdłuższych** filmów.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT tytul, czas_trwania FROM film ORDER BY czas_trwania DESC LIMIT 3;"></div>
 
     e) Policz, ile biletów sprzedano na wszystkie seanse razem, i jaka jest
     średnia cena biletu. Kolumny nazwij `bilety` i `srednia_cena`.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT SUM(sprzedane) AS bilety, AVG(cena_biletu) AS srednia_cena FROM seans;"></div>
-
     f) Wybierz jedynie tytuły filmów, które **nie mają jeszcze oceny**.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT tytul FROM film WHERE ocena IS NULL;"></div>
 
     ??? tip "Podpowiedź 1"
 
@@ -365,34 +368,24 @@ FROM film JOIN gatunek ON film.id_gatunku = gatunek.id_gatunku;
 
 !!! question "Ćwiczenie 5. Relacje i grupowanie · wymagania podstawowe i rozszerzające"
 
-    a) Wybierz tytuł filmu oraz nazwę jego gatunku, wykorzystując relację.
+    Rozwiązujesz w [trenerze przy karcie](#stanowisko) — zadania **5a–5f**.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT film.tytul, gatunek.nazwa FROM film JOIN gatunek ON film.id_gatunku = gatunek.id_gatunku;"></div>
+    a) Wybierz tytuł filmu oraz nazwę jego gatunku, wykorzystując relację.
 
     b) Wybierz tytuł filmu, datę i godzinę seansów w **sali 2**, posortowane
     według daty i godziny. Użyj aliasów `s` i `f`.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT f.tytul, s.data_seansu, s.godzina FROM seans s JOIN film f ON s.id_filmu = f.id_filmu WHERE s.sala = 2 ORDER BY s.data_seansu, s.godzina;"></div>
-
     c) Wybierz tytuły filmów, które **nie mają żadnego seansu**.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT f.tytul FROM film f LEFT JOIN seans s ON f.id_filmu = s.id_filmu WHERE s.id_seansu IS NULL;"></div>
 
     d) Dla każdego gatunku wyświetl jego nazwę i liczbę filmów — **także
     gatunki bez filmów**. Kolumnę z liczbą nazwij `liczba_filmow`.
 
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT g.nazwa, COUNT(f.id_filmu) AS liczba_filmow FROM gatunek g LEFT JOIN film f ON g.id_gatunku = f.id_gatunku GROUP BY g.id_gatunku, g.nazwa;"></div>
-
     e) Wyświetl tytuł i łączną liczbę sprzedanych biletów (`bilety`) tylko
     dla filmów, na które sprzedano **więcej niż 100** biletów, od największej liczby.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT f.tytul, SUM(s.sprzedane) AS bilety FROM film f JOIN seans s ON f.id_filmu = s.id_filmu GROUP BY f.id_filmu, f.tytul HAVING SUM(s.sprzedane) &gt; 100 ORDER BY bilety DESC;"></div>
 
     f) **Wymagania dopełniające.** Dla każdego gatunku, który miał seanse,
     policz przychód ze sprzedaży biletów (`przychod` = suma
     `sprzedane × cena_biletu`), od największego. Potrzebne są trzy tabele.
-
-    <div class="sql-trener" data-baza="kino" data-wzorzec="SELECT g.nazwa, SUM(s.sprzedane * s.cena_biletu) AS przychod FROM gatunek g JOIN film f ON f.id_gatunku = g.id_gatunku JOIN seans s ON s.id_filmu = f.id_filmu GROUP BY g.id_gatunku, g.nazwa ORDER BY przychod DESC;"></div>
 
     ??? tip "Podpowiedź 1"
 
@@ -445,30 +438,22 @@ chyba że arkusz każe zrobić zrzut samego komunikatu.
 
 !!! question "Ćwiczenie 6. Zmiana danych i struktury · wymagania rozszerzające"
 
-    W trenerze wykonaj polecenie **razem z `SELECT`-em**, który pokazuje
-    wynik — tak, jak stoi w polu na starcie. Jeśli coś pójdzie nie tak,
-    kliknij **Przywróć bazę** i zacznij od nowa: drugie `UPDATE` obniżyłoby
-    ceny jeszcze raz.
+    Punkty a–d rozwiązujesz w [trenerze przy karcie](#stanowisko) — zadania
+    **6a–6d**. Pod poleceniem zmieniającym zostaw w polu `SELECT`, który
+    pokazuje wynik — tak jak stoi w polu na starcie. **Sprawdź zadanie**
+    zawsze zaczyna od świeżej bazy, więc możesz sprawdzać wiele razy.
 
     a) Seanse przed godziną 13:00 są tańsze: **obniż cenę biletu o 4 zł** dla
     seansów, które zaczynają się przed `'13:00'`. Pokaż numer, godzinę i nową cenę tych seansów.
 
-    <div class="sql-trener" data-baza="kino" data-start="UPDATE seans SET … WHERE …;&#10;SELECT id_seansu, godzina, cena_biletu FROM seans WHERE godzina &lt; '13:00';" data-wzorzec="UPDATE seans SET cena_biletu = cena_biletu - 4 WHERE godzina &lt; '13:00'; SELECT id_seansu, godzina, cena_biletu FROM seans WHERE godzina &lt; '13:00';"></div>
-
     b) Dodaj film „Zimowy bal” z 2026 roku, 96 minut, gatunek 6 (Musical),
     bez oceny. Numer filmu nada baza. Pokaż tytuł, gatunek i ocenę filmów z 2026 roku.
-
-    <div class="sql-trener" data-baza="kino" data-start="INSERT INTO film (…) VALUES (…);&#10;SELECT tytul, id_gatunku, ocena FROM film WHERE rok_produkcji = 2026;" data-wzorzec="INSERT INTO film (tytul, rok_produkcji, czas_trwania, id_gatunku) VALUES ('Zimowy bal', 2026, 96, 6); SELECT tytul, id_gatunku, ocena FROM film WHERE rok_produkcji = 2026;"></div>
 
     c) Usuń seanse, na które sprzedano **mniej niż 15** biletów. Pokaż, ile
     seansów zostało (kolumna `seanse`).
 
-    <div class="sql-trener" data-baza="kino" data-start="DELETE FROM seans WHERE …;&#10;SELECT COUNT(*) AS seanse FROM seans;" data-wzorzec="DELETE FROM seans WHERE sprzedane &lt; 15; SELECT COUNT(*) AS seanse FROM seans;"></div>
-
     d) Dodaj do tabeli `film` kolumnę `kraj` — tekst do 30 znaków. Pokaż
     tytuł i kraj filmu nr 1.
-
-    <div class="sql-trener" data-baza="kino" data-start="ALTER TABLE film ADD …;&#10;SELECT tytul, kraj FROM film WHERE id_filmu = 1;" data-wzorzec="ALTER TABLE film ADD COLUMN kraj VARCHAR(30); SELECT tytul, kraj FROM film WHERE id_filmu = 1;"></div>
 
     e) **Wymagania rozszerzające, w phpMyAdminie, na bazie `kino`.** Kino
     chce przyjmować rezerwacje. Każda rezerwacja dotyczy **jednego seansu**,
@@ -842,7 +827,7 @@ Komunikaty pochodzą z MariaDB — tak, jak pokazuje je phpMyAdmin.
 
 ---
 
-## Karta pracy
+## Karta pracy i trener SQL { #stanowisko }
 
 To jest **praca obowiązkowa**. Wypełniasz ją przez osiem lekcji — po każdej
 lekcji zadanie z planu na górze strony. Na koniec pobierz gotowy dokument
@@ -858,12 +843,20 @@ zrzuty.
 
 !!! warning "Pracujesz na ośmiu lekcjach — zapisz postęp"
 
-    Odpowiedzi zostają w **tej przeglądarce, na tym komputerze**. Na koniec
-    każdej lekcji zapisz postęp przyciskiem **Zapisz** pod kartą (do pliku
-    albo na Dysk), a na następnej — **Wczytaj**, jeśli siedzisz przy innym
-    komputerze.
+    Karta i szkice w trenerze zostają w **tej przeglądarce, na tym komputerze**.
+    Na koniec każdej lekcji zapisz kartę przyciskiem **Zapisz** pod kartą (do
+    pliku albo na Dysk), a na następnej — **Wczytaj**, jeśli siedzisz przy
+    innym komputerze. Zapytania, które wpisałeś do karty przyciskiem
+    **Do karty ↓**, zapisują się razem z kartą.
 
+<div class="stanowisko">
+<div class="stanowisko__karta">
 <div class="karta-pracy" data-karta="zadania-egzaminacyjne"></div>
+</div>
+<div class="stanowisko__trener">
+<div class="sql-trener" data-baza="kino" data-dialekt="mariadb" data-zadania="zadania-egzaminacyjne"></div>
+</div>
+</div>
 
 ---
 
