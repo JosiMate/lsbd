@@ -134,6 +134,7 @@ Ciebie i nie ma nic wspólnego z ocenami.
 
 | Temat | Materiały |
 | --- | --- |
+| **[Rozwiązywanie zadań egzaminacyjnych z baz danych](trening/zadania-egzaminacyjne.md)** | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | **[Plan na 150 minut — kolejność pracy przy arkuszu](trening/plan-150min.md)** | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | **[Pełne zadanie praktyczne — przebieg i samoocena](trening/zadanie-praktyczne.md)** | :material-check-circle:{ title="Materiał gotowy" } gotowe |
 | **[Najczęstsze błędy i ile kosztują w punktach](trening/bledy-punkty.md)** | :material-check-circle:{ title="Materiał gotowy" } gotowe |

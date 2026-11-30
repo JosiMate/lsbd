@@ -2,6 +2,7 @@
 title: "Trening egzaminacyjny"
 append_unmatched: true
 nav:
+  - "Zadania egzaminacyjne z baz danych": zadania-egzaminacyjne.md
   - "Plan na 150 minut": plan-150min.md
   - "Pełne zadanie praktyczne": zadanie-praktyczne.md
   - "Najczęstsze błędy i punkty": bledy-punkty.md

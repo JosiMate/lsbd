@@ -1,0 +1,397 @@
+{
+  "id": "lsbd-zadania-egzaminacyjne",
+  "tytul": "Rozwiązywanie zadań egzaminacyjnych z baz danych",
+  "przedmiot": "PCEiKZ Szczucin · lokalne systemy baz danych · INF.03",
+  "klasa": "",
+  "sufiks": "LSBD-EGZ",
+  "zadania": [
+    {
+      "nr": 1,
+      "tytul": "Pojęcia i język arkusza",
+      "poziom": "wymagania konieczne · ocena 2",
+      "polecenie": "Sekcje 1–2 i ćwiczenie 1. Pojęcia wyjaśniaj na przykładzie bazy <code>kino</code>.",
+      "pola": [
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z1_baza",
+              "Baza danych — co to jest (przykład z bazy kino)",
+              ""
+            ],
+            [
+              "z1_tabela",
+              "Tabela i rekord",
+              ""
+            ],
+            [
+              "z1_klucz",
+              "Klucz główny i klucz obcy",
+              ""
+            ],
+            [
+              "z1_relacja",
+              "Relacja — po czym łączą się film i gatunek",
+              ""
+            ]
+          ]
+        },
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z1_p1",
+              "Polecenie 1: tabela, kolumny, potrzebne elementy",
+              "np. film · tytul, czas_trwania · ORDER BY … DESC"
+            ],
+            [
+              "z1_p2",
+              "Polecenie 2",
+              ""
+            ],
+            [
+              "z1_p3",
+              "Polecenie 3",
+              ""
+            ],
+            [
+              "z1_p4",
+              "Polecenie 4",
+              ""
+            ],
+            [
+              "z1_p5",
+              "Polecenie 5",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "tytul": "Pierwsze trzy zapytania",
+      "poziom": "wymagania konieczne · ocena 2",
+      "polecenie": "Ćwiczenie 2 w trenerze. Wpisz zapytania, przy których trener pokazał „Wynik zgadza się z oczekiwanym”.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z2_a",
+          "wiersze": 2,
+          "pytanie": "Zapytanie a — filmy z 2025 roku"
+        },
+        {
+          "typ": "tekst",
+          "id": "z2_b",
+          "wiersze": 2,
+          "pytanie": "Zapytanie b — filmy od najdłuższego"
+        },
+        {
+          "typ": "tekst",
+          "id": "z2_c",
+          "wiersze": 2,
+          "pytanie": "Zapytanie c — nazwy gatunków"
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "tytul": "Stanowisko jak na egzaminie",
+      "poziom": "wymagania podstawowe · ocena 3",
+      "polecenie": "Ćwiczenie 3 — w phpMyAdminie, na bazie <code>kino</code> zaimportowanej z pliku <code>kino.sql</code>.",
+      "pola": [
+        {
+          "typ": "zrzut",
+          "id": "z3_import",
+          "opis": "import.png — cały ekran z listą tabel bazy kino, z paskiem zadań"
+        },
+        {
+          "typ": "tekst",
+          "id": "z3_kwerendy",
+          "wiersze": 4,
+          "pytanie": "Zawartość pliku kwerendy.txt"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z3_kw1",
+          "opis": "kw1.png — cały ekran z treścią zapytania i wynikiem, z paskiem zadań"
+        },
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z3_czas",
+              "Czas od otwarcia phpMyAdmina do zapisania kw1.png",
+              "w minutach"
+            ],
+            [
+              "z3_problem",
+              "Co zajęło najwięcej czasu albo poszło nie tak",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "tytul": "Zapytania do jednej tabeli",
+      "poziom": "wymagania podstawowe · ocena 3",
+      "polecenie": "Sekcja 4 i ćwiczenie 4 w trenerze. Przewidywanie wpisz przed wykonaniem zapytania.",
+      "pola": [
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z4_przewiduj",
+              "Przewidywanie: wynik SELECT COUNT(*), COUNT(ocena) FROM film;",
+              "wpisz przed wykonaniem"
+            ],
+            [
+              "z4_wynik",
+              "Wynik w trenerze",
+              ""
+            ]
+          ]
+        },
+        {
+          "typ": "tekst",
+          "id": "z4_kod",
+          "wiersze": 14,
+          "pytanie": "Zapytania a–f, każde poprzedzone literą",
+          "podpowiedz": "a) SELECT …"
+        },
+        {
+          "typ": "tekst",
+          "id": "z4_null",
+          "wiersze": 2,
+          "pytanie": "Dlaczego w zapytaniu f) piszesz IS NULL, a nie = NULL?"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "tytul": "Relacje i grupowanie",
+      "poziom": "wymagania podstawowe i rozszerzające · oceny 3–4",
+      "polecenie": "Sekcja 5 i ćwiczenie 5 w trenerze. Zapytanie f jest na ocenę 5.",
+      "pola": [
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z5_gat_film",
+              "Związek gatunek – film: rodzaj (1:1, 1:N, N:M) i kolumna, która go tworzy",
+              ""
+            ],
+            [
+              "z5_film_seans",
+              "Związek film – seans: rodzaj i kolumna",
+              ""
+            ],
+            [
+              "z5_przewiduj",
+              "Przewidywanie z sekcji 5: co pokażą zapytania A i B przy gatunku Musical",
+              "wpisz przed wykonaniem"
+            ]
+          ]
+        },
+        {
+          "typ": "tekst",
+          "id": "z5_kod",
+          "wiersze": 16,
+          "pytanie": "Zapytania a–e, każde poprzedzone literą"
+        },
+        {
+          "typ": "tekst",
+          "id": "z5_f",
+          "wiersze": 5,
+          "pytanie": "Zapytanie f (ocena 5) i gatunek z największym przychodem"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "tytul": "Zmiana danych i struktury",
+      "poziom": "wymagania rozszerzające · ocena 4",
+      "polecenie": "Sekcja 6 i ćwiczenie 6: a–d w trenerze, e w phpMyAdminie na bazie <code>kino</code>.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z6_kod",
+          "wiersze": 10,
+          "pytanie": "Polecenia a–d (bez SELECT-ów sprawdzających)"
+        },
+        {
+          "typ": "tekst",
+          "id": "z6_zwiazek",
+          "wiersze": 3,
+          "pytanie": "Związek seans – rezerwacja: który koniec to „jeden”, który „wiele” i dlaczego; gdzie stoi klucz obcy"
+        },
+        {
+          "typ": "tekst",
+          "id": "z6_create",
+          "wiersze": 10,
+          "pytanie": "Polecenie CREATE TABLE rezerwacja"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z6_struktura",
+          "opis": "cały ekran ze strukturą tabeli rezerwacja w phpMyAdminie, z paskiem zadań"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "tytul": "Konta i uprawnienia",
+      "poziom": "wymagania rozszerzające · ocena 4",
+      "polecenie": "Sekcja 7 i ćwiczenie 7 — w phpMyAdminie.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z7_kod",
+          "wiersze": 6,
+          "pytanie": "Polecenia z punktów 1, 2 i 4 (CREATE USER, GRANT, REVOKE)"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z7_grants",
+          "opis": "SHOW GRANTS dla kasjera po nadaniu uprawnień — cały ekran z paskiem zadań"
+        },
+        {
+          "typ": "tekst",
+          "id": "z7_revoke",
+          "wiersze": 2,
+          "pytanie": "Co zmieniło się w wyniku SHOW GRANTS po REVOKE?"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "tytul": "Arkusz próbny A — Schronisko",
+      "poziom": "wymagania rozszerzające · ocena 4",
+      "polecenie": "Sekcja 8: arkusz na czas, 45 minut. Kryteria oceny otwierasz dopiero po oddaniu plików i oceniasz się nimi.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z8_kwerendy",
+          "wiersze": 10,
+          "pytanie": "Zawartość pliku kwerendy.txt"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z8_kw2",
+          "opis": "kw2 — wynik zapytania 2"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z8_kw4",
+          "opis": "kw4 — wynik zapytania 4"
+        },
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z8_czas",
+              "Ile minut zajęła cała część",
+              ""
+            ],
+            [
+              "z8_punkty",
+              "Punkty według kryteriów (na 10)",
+              ""
+            ],
+            [
+              "z8_strata",
+              "Gdzie straciłeś punkty i dlaczego",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 9,
+      "tytul": "Arkusz próbny B — Wypożyczalnia",
+      "poziom": "wymagania dopełniające · ocena 5",
+      "polecenie": "Sekcja 9: arkusz na czas, 45 minut, potem samoocena według kryteriów.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z9_kwerendy",
+          "wiersze": 10,
+          "pytanie": "Zawartość pliku kwerendy.txt"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z9_kw2",
+          "opis": "kw2 — wynik zapytania 2"
+        },
+        {
+          "typ": "zrzut",
+          "id": "z9_kw3",
+          "opis": "kw3 — komunikat po zapytaniu 3"
+        },
+        {
+          "typ": "tabela",
+          "wiersze": [
+            [
+              "z9_czas",
+              "Ile minut zajęła cała część",
+              ""
+            ],
+            [
+              "z9_punkty",
+              "Punkty według kryteriów (na 10)",
+              ""
+            ],
+            [
+              "z9_porownanie",
+              "Porównanie z arkuszem A: co poszło lepiej, co gorzej",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 10,
+      "tytul": "Analiza błędów i plan",
+      "poziom": "wymagania dopełniające · ocena 5",
+      "polecenie": "Ćwiczenie 8. Każdy stracony punkt z obu arkuszy: co, dlaczego, które ćwiczenie to ćwiczy.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "z10_bledy",
+          "wiersze": 10,
+          "pytanie": "Stracone punkty: arkusz i zapytanie · co poszło źle · przyczyna · ćwiczenie do powtórki"
+        },
+        {
+          "typ": "tekst",
+          "id": "z10_plan",
+          "wiersze": 6,
+          "pytanie": "Plan na tydzień przed egzaminem: trzy rzeczy do powtórzenia, każda z ćwiczeniem i docelowym czasem"
+        }
+      ]
+    },
+    {
+      "nr": 11,
+      "tytul": "Samoocena",
+      "poziom": "",
+      "polecenie": "Krótko i szczerze — to nie jest oceniane na stopień.",
+      "pola": [
+        {
+          "typ": "tekst",
+          "id": "s_trudne",
+          "wiersze": 3,
+          "pytanie": "Które polecenie z arkusza najtrudniej było przetłumaczyć na SQL i dlaczego"
+        },
+        {
+          "typ": "tekst",
+          "id": "s_wnioski",
+          "wiersze": 3,
+          "pytanie": "Co zrobisz inaczej na egzaminie po tych dwóch arkuszach próbnych?"
+        }
+      ]
+    }
+  ]
+}

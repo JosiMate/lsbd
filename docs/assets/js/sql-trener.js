@@ -17,6 +17,8 @@
  *                   „zamowienia" — „obuwie" plus klienci, zamówienia i pozycje
  *                              zamówień (pięć tabel; złączenia trzech tabel,
  *                              klienci bez zamówień, produkt nigdy niekupiony)
+ *                   „kino" — gatunki, filmy i seanse (trening egzaminacyjny;
+ *                              gatunek bez filmów, film bez seansu, NULL w ocenie)
  *   data-start    — treść wpisana do pola na starcie (opcjonalnie)
  *   data-wzorzec  — poprawne zapytanie; jeśli podane, trener porówna wynik
  *                   ucznia z wynikiem wzorca i powie, czy się zgadza
@@ -198,6 +200,65 @@
       " (12,7,5,1);",
     ].join("\n"),
 
+    // Kino studyjne — do tematu „Rozwiązywanie zadań egzaminacyjnych z baz
+    // danych” (trening). Trzy tabele w układzie arkusza INF.03: gatunek ──< film
+    // ──< seans. Celowo: gatunek „Musical” nie ma filmów, „Pierwszy śnieg” nie ma
+    // seansu, a dwa filmy nie mają oceny (NULL) — do LEFT JOIN i IS NULL.
+    kino: [
+      "CREATE TABLE gatunek (",
+      "  id_gatunku INTEGER PRIMARY KEY,",
+      "  nazwa      TEXT NOT NULL",
+      ");",
+      "CREATE TABLE film (",
+      "  id_filmu       INTEGER PRIMARY KEY,",
+      "  tytul          TEXT NOT NULL,",
+      "  rok_produkcji  INTEGER NOT NULL,",
+      "  czas_trwania   INTEGER NOT NULL,",
+      "  id_gatunku     INTEGER REFERENCES gatunek(id_gatunku),",
+      "  ocena          REAL",
+      ");",
+      "CREATE TABLE seans (",
+      "  id_seansu    INTEGER PRIMARY KEY,",
+      "  id_filmu     INTEGER REFERENCES film(id_filmu),",
+      "  sala         INTEGER NOT NULL,",
+      "  data_seansu  TEXT NOT NULL,",
+      "  godzina      TEXT NOT NULL,",
+      "  cena_biletu  REAL NOT NULL,",
+      "  sprzedane    INTEGER NOT NULL",
+      ");",
+      "INSERT INTO gatunek VALUES",
+      " (1,'Komedia'),",
+      " (2,'Dramat'),",
+      " (3,'Animacja'),",
+      " (4,'Thriller'),",
+      " (5,'Dokument'),",
+      " (6,'Musical');",
+      "INSERT INTO film VALUES",
+      " (1,'Lato w Szczucinie',2024,98,1,7.4),",
+      " (2,'Ostatni prom',2023,124,2,8.1),",
+      " (3,'Wielka podróż Jeża',2025,85,3,6.9),",
+      " (4,'Cień nad miastem',2022,112,4,7.8),",
+      " (5,'Klasa maturalna',2025,105,1,6.2),",
+      " (6,'Rzeka',2021,90,5,8.4),",
+      " (7,'Tajemnica latarni',2024,131,4,NULL),",
+      " (8,'Smok i kalkulator',2025,79,3,7.0),",
+      " (9,'Dom pod lipą',2020,140,2,7.6),",
+      " (10,'Pierwszy śnieg',2025,101,2,NULL);",
+      "INSERT INTO seans VALUES",
+      " (1,1,1,'2026-12-04','17:00',22.00,45),",
+      " (2,1,1,'2026-12-04','19:30',26.00,80),",
+      " (3,2,2,'2026-12-04','18:00',26.00,32),",
+      " (4,3,3,'2026-12-05','12:00',18.00,60),",
+      " (5,3,3,'2026-12-05','14:00',18.00,71),",
+      " (6,4,2,'2026-12-05','20:00',28.00,54),",
+      " (7,5,1,'2026-12-06','16:00',22.00,12),",
+      " (8,6,3,'2026-12-06','18:30',20.00,8),",
+      " (9,7,2,'2026-12-06','21:00',28.00,66),",
+      " (10,8,3,'2026-12-07','11:00',18.00,90),",
+      " (11,9,1,'2026-12-07','17:30',24.00,27),",
+      " (12,2,2,'2026-12-07','19:00',26.00,41);",
+    ].join("\n"),
+
     // Pusta baza — do działu V (struktura bazy): tabele tworzy uczeń.
     pusta: [
     ].join("\n"),
@@ -260,6 +321,11 @@
   var silnik = null; // obietnica z gotowym SQL.js
 
   function zrodla() {
+    // Najpewniej: adres liczony od samego skryptu (assets/js/sql-trener.js),
+    // niezależnie od tego, pod jakim katalogiem stoi witryna (/lsbd/ na GitHub
+    // Pages, / na lokalnym serwerze). Liczenie segmentów ścieżki strony
+    // wliczało też /lsbd/ i kierowało do /assets/sqljs/ poza witryną.
+    if (SKRYPT) return [new URL("../sqljs/", SKRYPT).href, ZAPASOWY];
     // Strony leżą na różnych głębokościach (/dzial-1/temat/, /dzial-4/temat/),
     // więc adres do zasobów liczymy od korzenia witryny. Material wstawia go
     // w przełączniku motywu; gdy go nie ma, cofamy się o tyle poziomów, ile
