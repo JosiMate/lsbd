@@ -9,3 +9,4 @@ node_modules/
 
 # pliki dostarczane przez aplikacje Claude — nie należą do repozytorium
 Claude outputs/
+.claude/settings.local.json
