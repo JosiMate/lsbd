@@ -51,14 +51,14 @@ Lokalne systemy baz danych, technik informatyk, **INF.03** (MariaDB przez phpMyA
 
 Temat wynika z wymagań na oceny, nie odwrotnie. Zanim cokolwiek napiszesz:
 
-1. **Znajdź wymagania tematu** (gdzie — niżej). Czytaj tylko blok jego działu, nie całą stronę.
+1. **Znajdź wymagania tematu.** Wymagania edukacyjne to zawsze pierwszy temat serwisu (`wymagania-i-bhp.md`) — szczegóły niżej. Czytaj tylko blok jego działu, nie całą stronę.
 2. **„O tym temacie”:** godziny, dział i zapisy podstawy programowej przepisz z tabeli działu — kodów nie wymyślaj.
 3. **Kryteria sukcesu** (1. osoba) = wymagania na 2–5 dotyczące tego tematu, przełożone na język ucznia. Każde takie wymaganie ma pokrycie w ćwiczeniu, „Przewiduj” albo polu karty pracy.
 4. **Stopniowanie ćwiczeń jak w wymaganiach:** konieczne/podstawowe (2–3) → z podpowiedziami (4) → samodzielne, problemowe (5). Wymagania na 6 realizują zadania działowe (`zadania6`), nie temat.
 5. **Karta pracy:** pole `poziom` = poziom wymagań, który to pole sprawdza.
 6. Wymagań **nie zmieniaj** bez polecenia (to ustalone wymagania przedmiotu). Rozjazd temat ↔ wymagania wpisz do „Do sprawdzenia”.
 
-**Gdzie:** `docs/dzial-N/index.md` (Przegląd działu), sekcja „Wymagania na oceny w tym dziale”; wymagania wywodzą się z jednostki INF.03.4 podstawy programowej. Tematy działu są w sekcji „Tematy działu” tej samej strony.
+**Gdzie:** pierwszy temat `docs/dzial-1/wymagania-i-bhp.md` podaje zasady i odsyła do działów; same wymagania na oceny są w `docs/dzial-N/index.md` (Przegląd działu), sekcja „Wymagania na oceny w tym dziale”; wymagania wywodzą się z jednostki INF.03.4 podstawy programowej. Tematy działu są w sekcji „Tematy działu” tej samej strony.
 
 ## Wzorzec do naśladowania
 
